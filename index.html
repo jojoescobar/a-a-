@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cardápio digital da Açaí do Ponto. Monte seu açaí do seu jeito e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#35104f">
+  <title>Açaí do Ponto | Açaí, bowls e smoothies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Açaí do Ponto - início">
+        <span class="brand-mark" aria-hidden="true">AÍ</span>
+        <span><strong>AÇAÍ DO PONTO</strong><small>ENERGIA QUE REFRESCA</small></span>
+      </a>
+
+      <div class="store-status" id="storeStatus" aria-live="polite">
+        <span class="status-dot"></span>
+        <span><strong id="statusText">Verificando...</strong><small>Todos os dias · 11h às 22h30</small></span>
+      </div>
+
+      <nav class="header-actions" aria-label="Ações rápidas">
+        <a class="btn btn-ghost desktop-only" href="#cardapio">Cardápio</a>
+        <a class="btn btn-whatsapp" id="headerWhatsApp" href="#" target="_blank" rel="noopener" aria-label="Falar com a Açaí do Ponto pelo WhatsApp">
+          <span aria-hidden="true">◉</span><span class="wa-label">WhatsApp</span>
+        </a>
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir sacola">
+          <span aria-hidden="true">🛍</span>
+          <span class="desktop-only">Sacola</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-image" role="img" aria-label="Bowl de açaí cremoso com frutas frescas e granola"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">💜 CREMOSO, GELADO E FEITO DO SEU JEITO</span>
+          <h1>SEU DIA PEDE<br><em>MAIS AÇAÍ.</em></h1>
+          <p>Açaí de verdade, frutas fresquinhas e aquele combo de complementos que transforma qualquer momento.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+            <span class="delivery-pill"><span aria-hidden="true">🛵</span> Entrega a partir de 25 min</span>
+          </div>
+        </div>
+        <div class="hero-badge" aria-label="Açaí selecionado e cremoso">
+          <strong>100%</strong><span>AÇAÍ</span><small>CREMOSIDADE REAL</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Diferenciais">
+      <div class="container benefits-grid">
+        <div><span aria-hidden="true">🫐</span><p><strong>Açaí selecionado</strong><small>Sabor intenso e textura cremosa</small></p></div>
+        <div><span aria-hidden="true">🍓</span><p><strong>Frutas frescas</strong><small>Cortadas todos os dias</small></p></div>
+        <div><span aria-hidden="true">🛵</span><p><strong>Entrega rápida</strong><small>Geladinho até você</small></p></div>
+        <div><span aria-hidden="true">⭐</span><p><strong>Favorito da galera</strong><small>4,9 estrelas nas avaliações</small></p></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="cardapio">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow dark">ESCOLHA O SEU</span><h2>Nosso cardápio</h2></div>
+          <p>Toque em um item para personalizar do seu jeito.</p>
+        </div>
+
+        <div class="category-scroll" role="tablist" aria-label="Categorias do cardápio">
+          <button class="category-btn active" type="button" data-category="all" role="tab" aria-selected="true">🍽️ Todos</button>
+          <button class="category-btn" type="button" data-category="acai" role="tab" aria-selected="false">💜 Açaís</button>
+          <button class="category-btn" type="button" data-category="bowls" role="tab" aria-selected="false">🥣 Bowls especiais</button>
+          <button class="category-btn" type="button" data-category="combos" role="tab" aria-selected="false">✨ Combos</button>
+          <button class="category-btn" type="button" data-category="smoothies" role="tab" aria-selected="false">🥤 Smoothies</button>
+          <button class="category-btn" type="button" data-category="drinks" role="tab" aria-selected="false">🧊 Bebidas</button>
+        </div>
+
+        <div class="menu-result-line"><h3 id="categoryTitle">Todos os produtos</h3><span id="productCount"></span></div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-card">
+        <div>
+          <span class="eyebrow">BATEU AQUELA VONTADE?</span>
+          <h2>Monte agora. Refresque o dia.</h2>
+          <p>Escolha o tamanho, capriche nos complementos e envie seu pedido direto pelo WhatsApp.</p>
+        </div>
+        <a href="#cardapio" class="btn btn-light btn-large">Montar meu açaí</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand footer-brand">
+        <span class="brand-mark">AÍ</span>
+        <span><strong>AÇAÍ DO PONTO</strong><small>ENERGIA QUE REFRESCA</small></span>
+      </div>
+      <div><strong>Funcionamento</strong><p>Todos os dias<br>11h às 22h30</p></div>
+      <div><strong>Onde estamos</strong><p>Rua das Palmeiras, 208<br>Centro · Porto Alegre/RS</p></div>
+      <div><strong>Atendimento</strong><p><a id="footerWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp da loja</a></p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Açaí do Ponto</span><span>Mais sabor, energia e frescor 💜</span></div>
+  </footer>
+
+  <button class="mobile-cart" id="mobileCartBtn" type="button" aria-label="Abrir sacola">
+    <span><span aria-hidden="true">🛍</span> Ver sacola</span>
+    <strong id="mobileCartTotal">R$ 0,00</strong>
+    <span class="cart-count" id="mobileCartCount">0</span>
+  </button>
+
+  <div class="overlay" id="modalOverlay"></div>
+
+  <section class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" hidden>
+    <button class="modal-close" id="closeProductModal" type="button" aria-label="Fechar">×</button>
+    <div class="modal-product-visual"><img id="modalProductImage" src="" alt=""></div>
+    <div class="modal-body">
+      <span class="eyebrow dark" id="modalProductCategory"></span>
+      <h2 id="modalProductName"></h2>
+      <p class="modal-description" id="modalProductDescription"></p>
+
+      <div class="custom-section" id="ingredientsSection">
+        <div class="custom-title"><h3>Itens inclusos</h3><small>Desmarque para remover</small></div>
+        <div class="option-list" id="ingredientOptions"></div>
+      </div>
+
+      <div class="custom-section">
+        <div class="custom-title"><h3>Complementos extras</h3><small>Opcional</small></div>
+        <div class="option-list" id="extraOptions"></div>
+      </div>
+
+      <div class="custom-section">
+        <label class="field-label" for="itemNote">Alguma observação?</label>
+        <textarea id="itemNote" rows="3" maxlength="180" placeholder="Ex.: pouco leite em pó, separar a granola..."></textarea>
+      </div>
+
+      <div class="modal-add-row">
+        <div class="quantity-control" aria-label="Quantidade">
+          <button id="decreaseModalQty" type="button" aria-label="Diminuir quantidade">−</button>
+          <strong id="modalQty">1</strong>
+          <button id="increaseModalQty" type="button" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button class="btn btn-primary add-modal-btn" id="confirmAddBtn" type="button">Adicionar <span id="modalTotal">R$ 0,00</span></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="eyebrow dark">SEU PEDIDO</span><h2>Minha sacola</h2></div>
+      <button class="modal-close static" id="closeCartBtn" type="button" aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="cart-scroll">
+      <div id="emptyCart" class="empty-cart">
+        <span aria-hidden="true">🥣</span>
+        <h3>Sua sacola está vazia</h3>
+        <p>Escolha um açaí delicioso para começar.</p>
+        <button class="btn btn-primary" id="goToMenuBtn" type="button">Ver cardápio</button>
+      </div>
+      <div id="cartContent" hidden>
+        <div class="cart-items" id="cartItems"></div>
+        <button class="clear-cart" id="clearCartBtn" type="button">Limpar sacola</button>
+
+        <div class="order-summary">
+          <div><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+          <div><span>Taxa de entrega</span><strong id="deliveryFeeText">R$ 0,00</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+        </div>
+
+        <form id="checkoutForm" novalidate>
+          <div class="form-heading"><span>1</span><h3>Seus dados</h3></div>
+          <div class="form-grid">
+            <label class="field full"><span>Nome *</span><input id="customerName" name="name" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required></label>
+            <label class="field full"><span>Telefone *</span><input id="customerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(51) 99999-9999" required></label>
+          </div>
+
+          <div class="form-heading"><span>2</span><h3>Como quer receber?</h3></div>
+          <div class="choice-grid">
+            <label class="choice-card"><input type="radio" name="orderType" value="delivery" checked><span aria-hidden="true">🛵</span><strong>Entrega</strong><small>Receba em casa</small></label>
+            <label class="choice-card"><input type="radio" name="orderType" value="pickup"><span aria-hidden="true">📍</span><strong>Retirada</strong><small>Busque no balcão</small></label>
+          </div>
+
+          <div id="addressFields">
+            <div class="form-grid address-grid">
+              <label class="field street"><span>Rua *</span><input id="street" name="street" type="text" autocomplete="street-address" required></label>
+              <label class="field number"><span>Número *</span><input id="addressNumber" name="addressNumber" type="text" inputmode="numeric" required></label>
+              <label class="field full"><span>Bairro *</span><input id="district" name="district" type="text" required></label>
+              <label class="field full"><span>Complemento</span><input id="complement" name="complement" type="text" placeholder="Apto, bloco, casa..."></label>
+              <label class="field full"><span>Ponto de referência</span><input id="reference" name="reference" type="text" placeholder="Próximo a..."></label>
+            </div>
+          </div>
+
+          <div class="form-heading"><span>3</span><h3>Pagamento</h3></div>
+          <div class="payment-options">
+            <label><input type="radio" name="payment" value="Dinheiro" required><span>💵 Dinheiro</span></label>
+            <label><input type="radio" name="payment" value="Pix"><span>◆ Pix</span></label>
+            <label><input type="radio" name="payment" value="Cartão de débito"><span>💳 Débito</span></label>
+            <label><input type="radio" name="payment" value="Cartão de crédito"><span>💳 Crédito</span></label>
+          </div>
+          <label class="field full change-field" id="changeField" hidden><span>Troco para quanto? *</span><input id="changeFor" name="changeFor" type="text" inputmode="decimal" placeholder="Ex.: 100,00"></label>
+          <label class="field full"><span>Observações gerais</span><textarea id="generalNote" name="generalNote" rows="3" maxlength="300" placeholder="Ex.: interfone não funciona..."></textarea></label>
+          <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
+          <button class="btn btn-whatsapp checkout-btn" type="submit"><span aria-hidden="true">◉</span> Enviar pedido pelo WhatsApp</button>
+          <p class="secure-note">🔒 Você confere a mensagem antes de enviar.</p>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Item adicionado à sacola!</div>
+  <script src="script.js"></script>
+</body>
+</html>
